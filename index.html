@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>洛克王国世界攻略站 - 新手入门 | 宠物推荐 | 天梯阵容</title>
-  <meta name="description" content="洛克王国世界最新攻略汇总：御三家选择、快速升级、宠物培养、天梯阵容推荐，0氪也能玩转">
+  <title>洛克王国世界攻略站 - 宠物天赋计算器 | 属性克制表 | 2026最新全攻略</title>
+  <meta name="description" content="提供最精准的洛克王国宠物天赋计算器(0-31)、全属性克制表查询及新手升级指南。助力玩家打造极品宠物阵容。">
+  <meta name="keywords" content="洛克王国天赋计算器,洛克王国属性克制,洛克王国攻略,洛克王国宠物推荐">
   <style>
     :root {
       --primary: #4a6cf7;
@@ -868,16 +869,26 @@
 
   <div class="card">
     <h3>🧬 宠物天赋计算器</h3>
-    <p>输入宠物数据，精确计算天赋值（0-31）。建议等级越高计算越准。</p>
+    <p>选择宠物或直接输入种族值，计算精确天赋值（0-31）。建议等级越高越准。</p>
     <div class="calc-container">
       <div class="calc-inputs">
+        <div class="input-group">
+          <label>快速选择宠物 (常用)</label>
+          <select id="pet-select" onchange="autoFillBase()">
+            <option value="">-- 手动输入 --</option>
+            <option value="130">🔥 火神 (攻击 130)</option>
+            <option value="115">❄️ 雪影娃娃 (魔攻 115)</option>
+            <option value="120">👿 恶魔狼 (速度 120)</option>
+            <option value="110">💧 水蓝蓝 (魔攻 110)</option>
+          </select>
+        </div>
         <div class="input-group">
           <label>宠物等级 (Level)</label>
           <input type="number" id="pet-lv" value="100" min="1" max="100">
         </div>
         <div class="input-group">
           <label>种族值 (Base Stat)</label>
-          <input type="number" id="pet-base" placeholder="例如：火神攻击 130">
+          <input type="number" id="pet-base" placeholder="例如：130">
         </div>
         <div class="input-group">
           <label>当前能力值 (Current Stat)</label>
@@ -961,6 +972,25 @@
   </div>
 </div>
 
+<!-- Section: 社区变现 -->
+<div class="container" style="margin-bottom: 40px;">
+  <div class="card" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #bfdbfe;">
+    <h3 style="color: var(--primary);">📢 玩家福利交流群</h3>
+    <p>加入洛克王国攻略交流群，获取最新的宠物种族值表、天梯登顶阵容，还有定期礼包码发放！</p>
+    <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px;">
+      <div style="width: 80px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #94a3b8; border: 1px dashed #cbd5e1;">二维码占位</div>
+      <div>
+        <div style="font-weight: 700; color: var(--text);">微信号：ROCO_GUIDE_2026</div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary);">添加时请备注：洛克攻略</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; text-align: center; padding: 20px; background: #f1f5f9; border-radius: 12px; border: 1px dashed #cbd5e1; color: #94a3b8; font-size: 0.85rem;">
+    - 广告位招租 -<br>联系方式：zchu0318@gmail.com
+  </div>
+</div>
+
 <!-- Footer -->
 <footer>
   <p>洛克王国世界攻略站 · MVP v0.1</p>
@@ -979,6 +1009,14 @@ function switchTab(tabId) {
 
   // Scroll to top of content
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function autoFillBase() {
+  const select = document.getElementById('pet-select');
+  const baseInput = document.getElementById('pet-base');
+  if (select.value) {
+    baseInput.value = select.value;
+  }
 }
 
 function calcTalent() {

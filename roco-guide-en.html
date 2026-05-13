@@ -406,6 +406,25 @@
     footer a { color: var(--accent); text-decoration: none; }
 
     /* ── Responsive ────────────────────────────────────── */
+    .calc-container { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+    .input-group { margin-bottom: 16px; }
+    .input-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .input-group input, .input-group select {
+      width: 100%; padding: 12px; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); outline: none; transition: border-color 0.2s;
+    }
+    .input-group input:focus { border-color: var(--accent); }
+    .calc-btn {
+      width: 100%; padding: 14px; background: var(--accent); color: white; border: none;
+      border-radius: 10px; font-weight: 700; cursor: pointer; transition: opacity 0.2s;
+    }
+    .calc-btn:hover { opacity: 0.9; }
+    .result-box {
+      background: var(--surface2); padding: 32px; border-radius: 12px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .result-val { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 8px 0; }
+
     @media (max-width: 600px) {
       .hero { padding: 52px 16px 40px; }
       .page { padding: 24px 14px 60px; }
@@ -440,6 +459,7 @@
     <button class="nav-btn" onclick="go('types',this)">⚔️ Type Chart</button>
     <button class="nav-btn" onclick="go('variants',this)">🌟 Spirit Variants</button>
     <button class="nav-btn" onclick="go('resources',this)">💎 Resources</button>
+    <button class="nav-btn" onclick="go('calculator',this)">🧮 Calculator</button>
   </div>
 </nav>
 
@@ -1150,6 +1170,62 @@
   </div>
 </main>
 
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 6 — TALENT CALCULATOR
+════════════════════════════════════════════════════════ -->
+<main id="calculator" class="page">
+  <div class="section-head">
+    <h2>🧮 Talent Calculator</h2>
+    <p>Calculate your spirit's exact Talent values (0-31) to determine if it's worth the investment.</p>
+  </div>
+
+  <div class="card">
+    <h3>🧬 Stat to Talent Inverse Calculator</h3>
+    <p>Enter your spirit's current stats. Higher levels yield more precise results.</p>
+    <div class="calc-container">
+      <div class="calc-inputs">
+        <div class="input-group">
+          <label>Spirit Level</label>
+          <input type="number" id="pet-lv" value="100" min="1" max="100">
+        </div>
+        <div class="input-group">
+          <label>Base Stat (Species Value)</label>
+          <input type="number" id="pet-base" placeholder="e.g. 130 for Fire Spirit Attack">
+        </div>
+        <div class="input-group">
+          <label>Current Capability (Panel Stat)</label>
+          <input type="number" id="pet-total" placeholder="Value shown on your screen">
+        </div>
+        <div class="input-group">
+          <label>Nature Modifier</label>
+          <select id="pet-nature">
+            <option value="1.1">Boosted (+10%)</option>
+            <option value="1.0" selected>Neutral (No change)</option>
+            <option value="0.9">Reduced (-10%)</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcTalent()">Calculate Talent</button>
+      </div>
+      <div class="result-box">
+        <div style="font-size: 0.9rem; color: var(--muted);">Estimated Talent</div>
+        <div class="result-val" id="talent-result">--</div>
+        <p id="talent-tip" style="font-size: 0.8rem; color: var(--muted);">Enter stats to begin</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background: linear-gradient(135deg, rgba(108,139,255,.1) 0%, rgba(167,139,250,.1) 100%); border-color: var(--accent);">
+    <h3 style="color: var(--accent);">💎 Support the Community</h3>
+    <p>Love this tool? Support the guide and get access to exclusive PvP tier lists and early-bird gift codes.</p>
+    <div style="margin-top: 20px;">
+      <a href="#" class="calc-btn" style="display:inline-block; text-decoration:none; text-align:center;">Support on Buy Me a Coffee</a>
+    </div>
+  </div>
+</main>
+
 <!-- ─── FOOTER ─────────────────────────────────────────── -->
 <footer>
   <p>Roco Kingdom: World Guide Hub &nbsp;·&nbsp; Data sourced from <a href="https://rocowiki.com" target="_blank" rel="noopener">rocowiki.com</a>, community guides &amp; in-game testing</p>
@@ -1163,6 +1239,43 @@
     document.getElementById(pageId).classList.add('active');
     btn.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function calcTalent() {
+    const lv = parseInt(document.getElementById('pet-lv').value);
+    const base = parseInt(document.getElementById('pet-base').value);
+    const total = parseInt(document.getElementById('pet-total').value);
+    const nature = parseFloat(document.getElementById('pet-nature').value);
+
+    if (!lv || !base || !total) {
+      alert('Please fill in all values.');
+      return;
+    }
+
+    let possibleTalents = [];
+    for (let t = 0; t <= 31; t++) {
+      let calc = Math.floor((Math.floor((base * 2 + t) * lv / 100) + 5) * nature);
+      if (calc === total) {
+        possibleTalents.push(t);
+      }
+    }
+
+    const resultEl = document.getElementById('talent-result');
+    const tipEl = document.getElementById('talent-tip');
+
+    if (possibleTalents.length === 0) {
+      resultEl.innerText = "??";
+      resultEl.style.color = "var(--red)";
+      tipEl.innerText = "No match. Check Base Stat or Nature.";
+    } else if (possibleTalents.length === 1) {
+      resultEl.innerText = possibleTalents[0];
+      resultEl.style.color = "var(--accent)";
+      tipEl.innerText = "Calculation Exact";
+    } else {
+      resultEl.innerText = possibleTalents[0] + " ~ " + possibleTalents[possibleTalents.length - 1];
+      resultEl.style.color = "var(--gold)";
+      tipEl.innerText = "Result is a range due to low Level.";
+    }
   }
 </script>
 </body>
