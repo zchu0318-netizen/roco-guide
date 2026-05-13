@@ -151,6 +151,70 @@
     .nav-btn:hover { background: var(--surface2); color: var(--text); }
     .nav-btn.active { background: var(--accent); color: #fff; }
 
+    /* ── Tier List CSS ──────────────────────────────────── */
+    .tier-row {
+      display: flex;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+    }
+    .tier-label {
+      width: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #000;
+      flex-shrink: 0;
+    }
+    .tier-s { background: #ff7f7f; }
+    .tier-a { background: #ffbf7f; }
+    .tier-b { background: #ffff7f; }
+    .tier-c { background: #bfff7f; }
+    .tier-content {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .tier-pet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Affiliate CTA ──────────────────────────────────── */
+    .affiliate-box {
+      background: linear-gradient(135deg, rgba(108,139,255,.1) 0%, rgba(167,139,250,.1) 100%);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .btn-cta {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-cta:hover { opacity: 0.9; }
+
     /* ── Layout ────────────────────────────────────────── */
     .page { display: none; max-width: 900px; margin: 0 auto; padding: 36px 20px 80px; }
     .page.active { display: block; }
@@ -460,6 +524,8 @@
     <button class="nav-btn" onclick="go('variants',this)">🌟 Spirit Variants</button>
     <button class="nav-btn" onclick="go('resources',this)">💎 Resources</button>
     <button class="nav-btn" onclick="go('calculator',this)">🧮 Calculator</button>
+    <button class="nav-btn" onclick="go('play',this)">🌍 How to Play</button>
+    <button class="nav-btn" onclick="go('tierlist',this)">👑 Tier List</button>
   </div>
 </nav>
 
@@ -768,8 +834,90 @@
 </main>
 
 <!-- ═══════════════════════════════════════════════════════
-     PAGE 3 — TYPE CHART
+     PAGE 0 — HOW TO PLAY (GLOBAL)
 ════════════════════════════════════════════════════════ -->
+<main id="play" class="page">
+  <div class="section-head">
+    <h2>🌍 How to Play Outside China</h2>
+    <p>Step-by-step guide to bypassing the region lock, creating an account, and fixing high ping/latency.</p>
+  </div>
+
+  <div class="card">
+    <h3>1. Account Registration (WeChat / QQ)</h3>
+    <p>Roco Kingdom requires a Tencent login. <strong>WeChat is highly recommended</strong> over QQ for global players, as QQ frequently blocks foreign phone numbers.</p>
+    <ul class="tip-list" style="margin-top: 15px;">
+      <li><span class="tip-num">1</span> <div class="tip-body"><strong>Download WeChat:</strong> Get it from the App Store or Google Play.</div></li>
+      <li><span class="tip-num">2</span> <div class="tip-body"><strong>Sign Up:</strong> Use your local phone number.</div></li>
+      <li><span class="tip-num">3</span> <div class="tip-body"><strong>Verification (Crucial):</strong> You will likely need an existing WeChat user to scan your QR code to verify your account. Try asking in the Reddit community or Discord.</div></li>
+    </ul>
+  </div>
+
+  <div class="affiliate-box">
+    <h3 style="color: var(--accent); font-size: 1.3rem;">🚀 Fix High Ping & Disconnects</h3>
+    <p style="margin-top: 10px; color: var(--text);">Playing on Chinese servers from the US/EU usually results in 200ms+ ping. You <strong>need a gaming booster/VPN</strong> designed for Asian servers.</p>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">We recommend UU Booster for the lowest latency and stable packet routing to Tencent servers.</p>
+    <a href="#" class="btn-cta">Get 20% Off Gaming VPN (Promo Code: ROCO2026)</a>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 0.5 — TIER LIST
+════════════════════════════════════════════════════════ -->
+<main id="tierlist" class="page">
+  <div class="section-head">
+    <h2>👑 PvP Tier List (2026 Meta)</h2>
+    <p>The definitive ranking of spirits for high-ladder PvP. Based on current Chinese server win rates.</p>
+  </div>
+
+  <div class="tier-list-container">
+    <div class="tier-row">
+      <div class="tier-label tier-s">S</div>
+      <div class="tier-content">
+        <div class="tier-pet">🔥 Fire God (Awakened)</div>
+        <div class="tier-pet">💧 Water Queen</div>
+        <div class="tier-pet">🐉 Dragon King</div>
+      </div>
+    </div>
+    
+    <div class="tier-row">
+      <div class="tier-label tier-a">A</div>
+      <div class="tier-content">
+        <div class="tier-pet">⚡ Thunder Beast</div>
+        <div class="tier-pet">🌿 Royal Grass</div>
+        <div class="tier-pet">👻 Night Shade</div>
+        <div class="tier-pet">❄️ Ice Maiden</div>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-label tier-b">B</div>
+      <div class="tier-content">
+        <div class="tier-pet">🗿 Golem Knight</div>
+        <div class="tier-pet">🐦 Sky Piercer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 24px;">
+    <h3>📖 Roco Terminology (Jargon)</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Chinese Term</th><th>English Translation</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>防控 (Fáng Kòng)</td><td>CC-Immune</td><td>Skill that makes the spirit immune to Crowd Control (sleep, freeze, stun).</td></tr>
+        <tr><td>删强 (Shān Qiáng)</td><td>Buff Dispel</td><td>Removes all stat boosts from the enemy.</td></tr>
+        <tr><td>波及 (Bō Jí)</td><td>Splash Damage</td><td>Damage that also hits the opponent's off-field (benched) spirits.</td></tr>
+        <tr><td>固伤 (Gù Shāng)</td><td>Fixed/True Damage</td><td>Damage that ignores defense stats.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1 — START
+════════════════════════════════════════════════════════ -->
+
 <main id="types" class="page">
   <div class="section-head">
     <h2>⚔️ Type Advantage Chart</h2>
