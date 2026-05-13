@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roco Kingdom: World Guide — Spirits, Starters, Resources & PvP</title>
+  <meta name="description" content="Complete Roco Kingdom: World guide for new and returning players. Starter spirits, Emberkind Bug, Luoyin, Prism Balls, Shiny hunting, type chart, and F2P resource tips.">
+  <meta property="og:title" content="Roco Kingdom: World — Complete Guide Hub">
+  <meta property="og:description" content="Spirits, resources, type advantages, Shiny hunting, and PvP tips for Roco Kingdom: World players.">
+  <style>
+    /* ── Design tokens ─────────────────────────────────── */
+    :root {
+      --bg:       #0d0f1a;
+      --surface:  #151829;
+      --surface2: #1c2038;
+      --border:   #252a45;
+      --text:     #e8ecf8;
+      --muted:    #8890b0;
+      --accent:   #6c8bff;
+      --accent2:  #a78bfa;
+      --gold:     #f5b84b;
+      --green:    #4ade80;
+      --red:      #f87171;
+      --cyan:     #22d3ee;
+      --orange:   #fb923c;
+      --pink:     #f472b6;
+
+      --fire:     #ef4444;
+      --water:    #3b82f6;
+      --grass:    #22c55e;
+      --ice:      #06b6d4;
+      --electric: #eab308;
+      --ghost:    #8b5cf6;
+      --bug:      #84cc16;
+      --dark:     #6b7280;
+      --rock:     #92400e;
+      --normal:   #9ca3af;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── Scrollbar ─────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── Hero ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 24px 56px;
+      text-align: center;
+      background: radial-gradient(ellipse 120% 80% at 50% 0%, #1a2860 0%, var(--bg) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(108,139,255,.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(167,139,250,.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(108,139,255,.15);
+      border: 1px solid rgba(108,139,255,.3);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: .78rem;
+      color: var(--accent);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 60%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .badge strong { color: var(--text); }
+
+    /* ── Nav ───────────────────────────────────────────── */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,15,26,.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      overflow-x: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--surface2); color: var(--text); }
+    .nav-btn.active { background: var(--accent); color: #fff; }
+
+    /* ── Layout ────────────────────────────────────────── */
+    .page { display: none; max-width: 900px; margin: 0 auto; padding: 36px 20px 80px; }
+    .page.active { display: block; }
+
+    /* ── Section header ────────────────────────────────── */
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: 1.55rem; font-weight: 700; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: .95rem; }
+
+    /* ── Cards ─────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p { color: var(--muted); font-size: .92rem; margin-bottom: 12px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* ── Spirit grid ───────────────────────────────────── */
+    .spirit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .spirit-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color .2s, transform .2s;
+    }
+    .spirit-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .spirit-card .s-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .spirit-card .s-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .spirit-card .s-desc { font-size: .85rem; color: var(--muted); margin-bottom: 12px; }
+    .spirit-card .s-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+    .spirit-card .s-stat { font-size: .78rem; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+    .s-stat-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Tags ──────────────────────────────────────────── */
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .t-fire     { background: rgba(239,68,68,.15);  color: #f87171; }
+    .t-water    { background: rgba(59,130,246,.15); color: #60a5fa; }
+    .t-grass    { background: rgba(34,197,94,.15);  color: #4ade80; }
+    .t-ice      { background: rgba(6,182,212,.15);  color: #22d3ee; }
+    .t-electric { background: rgba(234,179,8,.15);  color: #fbbf24; }
+    .t-ghost    { background: rgba(139,92,246,.15); color: #a78bfa; }
+    .t-bug      { background: rgba(132,204,22,.15); color: #a3e635; }
+    .t-dark     { background: rgba(107,114,128,.15);color: #9ca3af; }
+    .t-rock     { background: rgba(146,64,14,.25);  color: #d97706; }
+    .t-normal   { background: rgba(156,163,175,.12);color: #9ca3af; }
+    .t-role-offense { background: rgba(248,113,113,.12); color: #f87171; }
+    .t-role-sustain { background: rgba(74,222,128,.12); color: #4ade80; }
+    .t-role-support { background: rgba(96,165,250,.12); color: #60a5fa; }
+    .t-role-control { background: rgba(167,139,250,.12); color: #a78bfa; }
+    .t-tier-s   { background: rgba(245,184,75,.18); color: var(--gold); }
+    .t-tier-a   { background: rgba(248,113,113,.15); color: #f87171; }
+    .t-tier-b   { background: rgba(167,139,250,.15); color: #a78bfa; }
+    .t-tier-c   { background: rgba(107,114,128,.15); color: #9ca3af; }
+    .t-f2p      { background: rgba(74,222,128,.12); color: #4ade80; }
+
+    /* ── Tier rows ─────────────────────────────────────── */
+    .tier-row {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: var(--surface2);
+    }
+    .tier-label {
+      min-width: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      padding: 18px 0;
+    }
+    .tl-s  { background: linear-gradient(135deg, #f5b84b, #ef4444); }
+    .tl-a  { background: linear-gradient(135deg, #ef4444, #ec4899); }
+    .tl-b  { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+    .tl-c  { background: linear-gradient(135deg, #4b5563, #374151); }
+    .tier-body { flex: 1; padding: 16px 20px; }
+    .tier-body h4 { font-size: .92rem; font-weight: 700; margin-bottom: 4px; }
+    .tier-body p { font-size: .83rem; color: var(--muted); margin-bottom: 8px; }
+    .tier-spirits { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tier-spirit {
+      padding: 3px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    /* ── Numbered tip list ─────────────────────────────── */
+    .tip-list { list-style: none; }
+    .tip-list li {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tip-list li:last-child { border-bottom: none; }
+    .tip-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tip-num.gold { background: var(--gold); color: #000; }
+    .tip-body strong { display: block; margin-bottom: 2px; font-size: .93rem; }
+    .tip-body span { font-size: .86rem; color: var(--muted); }
+
+    /* ── Timeline ──────────────────────────────────────── */
+    .timeline { padding-left: 28px; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 0; bottom: 0; width: 2px;
+      background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 22px; }
+    .tl-dot {
+      position: absolute;
+      left: -24px; top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    .tl-dot.done    { background: var(--green); }
+    .tl-dot.current { background: var(--gold); box-shadow: 0 0 0 4px rgba(245,184,75,.2); }
+    .tl-item h4 { font-size: .95rem; font-weight: 700; margin-bottom: 3px; }
+    .tl-item p  { font-size: .86rem; color: var(--muted); }
+
+    /* ── Type chart ────────────────────────────────────── */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .type-box {
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .type-box .type-icon { font-size: 1.6rem; margin-bottom: 4px; }
+    .type-box .type-name { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+    .type-box .type-sup  { font-size: .75rem; color: var(--green); }
+    .type-box .type-weak { font-size: .75rem; color: var(--red); }
+
+    /* ── Resource table ────────────────────────────────── */
+    .res-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 14px; }
+    .res-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      border-bottom: 1px solid var(--border);
+    }
+    .res-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .res-table tr:last-child td { border-bottom: none; }
+    .res-table tr:hover td { background: rgba(255,255,255,.02); }
+
+    /* ── Variant comparison ────────────────────────────── */
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .variant-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .variant-card .v-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .variant-card .v-rarity { font-size: .78rem; margin-bottom: 10px; }
+    .variant-card ul { list-style: none; }
+    .variant-card ul li { font-size: .84rem; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--border); }
+    .variant-card ul li:last-child { border-bottom: none; }
+    .variant-card ul li::before { content: '› '; color: var(--accent); }
+
+    /* ── Callout ───────────────────────────────────────── */
+    .callout {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: .88rem;
+    }
+    .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .callout-text strong { display: block; margin-bottom: 3px; }
+    .callout-text span { color: var(--muted); }
+    .callout.info    { background: rgba(108,139,255,.1); border: 1px solid rgba(108,139,255,.25); }
+    .callout.warning { background: rgba(245,184,75,.1);  border: 1px solid rgba(245,184,75,.25); }
+    .callout.success { background: rgba(74,222,128,.1);  border: 1px solid rgba(74,222,128,.25); }
+
+    /* ── Progress bar ──────────────────────────────────── */
+    .prog-row { margin-bottom: 12px; }
+    .prog-label { display: flex; justify-content: space-between; font-size: .83rem; margin-bottom: 4px; }
+    .prog-label span:last-child { color: var(--muted); }
+    .prog-bar { height: 7px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; }
+
+    /* ── Footer ────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── Responsive ────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .hero { padding: 52px 16px 40px; }
+      .page { padding: 24px 14px 60px; }
+      .card { padding: 18px; }
+      .spirit-grid { grid-template-columns: 1fr; }
+      .variant-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HERO ────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-eyebrow">
+    <span>📅</span> Updated May 2026
+  </div>
+  <h1>Roco Kingdom: World<br>Complete Guide Hub</h1>
+  <p>Starters, spirits, resources, PvP builds, and F2P tips — everything a new player needs to hit the ground running.</p>
+  <div class="hero-badges">
+    <div class="badge"><strong>468</strong> Spirits indexed</div>
+    <div class="badge"><strong>F2P</strong> friendly tips</div>
+    <div class="badge"><strong>PvE</strong> &amp; <strong>PvP</strong> covered</div>
+    <div class="badge">Global launch <strong>Mar 26, 2026</strong></div>
+  </div>
+</header>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav class="nav-wrap">
+  <div class="nav">
+    <button class="nav-btn active" onclick="go('beginner',this)">🌱 Beginner Guide</button>
+    <button class="nav-btn" onclick="go('spirits',this)">✨ Top Spirits</button>
+    <button class="nav-btn" onclick="go('types',this)">⚔️ Type Chart</button>
+    <button class="nav-btn" onclick="go('variants',this)">🌟 Spirit Variants</button>
+    <button class="nav-btn" onclick="go('resources',this)">💎 Resources</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1 — BEGINNER GUIDE
+════════════════════════════════════════════════════════ -->
+<main id="beginner" class="page active">
+  <div class="section-head">
+    <h2>🌱 Beginner Guide</h2>
+    <p>New to Roco Kingdom: World? Follow this path and skip the mistakes most players make in the first week.</p>
+  </div>
+
+  <!-- callout -->
+  <div class="callout info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-text">
+      <strong>Two spirits every beginner should grab first</strong>
+      <span>Before anything else: secure <strong>Emberkind Bug</strong> (boss DPS) and <strong>Luoyin</strong> (lifesteal sustain). That combo stabilises your account faster than anything else.</span>
+    </div>
+  </div>
+
+  <!-- Starter picks -->
+  <div class="card">
+    <h3>🔥 Must-Get Beginner Spirits</h3>
+    <p>These two cover different early-game needs and together form the most self-sufficient starter core.</p>
+    <div class="spirit-grid">
+
+      <div class="spirit-card">
+        <div class="s-name">Emberkind Bug</div>
+        <div class="s-tags">
+          <span class="tag t-fire">Fire</span>
+          <span class="tag t-bug">Bug</span>
+          <span class="tag t-role-offense">Offense</span>
+        </div>
+        <div class="s-desc">The go-to boss killer for new accounts. Its <em>Cinder Grass</em> trait turns Burn decay into Burn growth — meaning the longer a fight lasts, the more dangerous it becomes for the enemy.</div>
+        <div style="margin-bottom:10px;">
+          <div class="prog-row">
+            <div class="prog-label"><span>Boss Kill Speed</span><span>S</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:95%;background:linear-gradient(90deg,#ef4444,#f97316)"></div></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-label"><span>Survivability</span><span>B</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:62%;background:var(--accent)"></div></div>
+          </div>
+        </div>
+        <div class="s-stats">
+          <div class="s-stat"><span class="s-stat-dot" style="background:var(--fire)"></span>Key Skill: Complete Combustion</div>
+        </div>
+      </div>
+
+      <div class="spirit-card">
+        <div class="s-name">Luoyin</div>
+        <div class="s-tags">
+          <span class="tag t-dark">Dark</span>
+          <span class="tag t-role-sustain">Sustain</span>
+        </div>
+        <div class="s-desc">Your survival answer. <em>Greed</em> grants 100% lifesteal, keeping Luoyin healthy through long fights. Ideal when your resources aren't mature and you need reliable field presence.</div>
+        <div style="margin-bottom:10px;">
+          <div class="prog-row">
+            <div class="prog-label"><span>Survivability</span><span>S</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:95%;background:linear-gradient(90deg,#4ade80,#22d3ee)"></div></div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-label"><span>Damage Output</span><span>B</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:58%;background:var(--accent)"></div></div>
+          </div>
+        </div>
+        <div class="s-stats">
+          <div class="s-stat"><span class="s-stat-dot" style="background:var(--green)"></span>Key Skill: Greed (100% Lifesteal)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Early progression path -->
+  <div class="card">
+    <h3>⚡ Early Progression Path</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <h4>1 — Follow the main storyline</h4>
+        <p>The main quest is the fastest source of EXP. Skip side dialogue you don't need; come back for side quests once you hit a level gate.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <h4>2 — Complete the Magic Handbook</h4>
+        <p>Unlock it early and clear every course. This is a huge EXP spike and takes less than 20 minutes total.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot current"></div>
+        <h4>3 — Capture spirits for the Codex</h4>
+        <p>Every new capture gives Codex EXP. Catching as you travel costs zero extra time and adds up fast. Also required to unlock Nightmare variants later.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>4 — Secure Emberkind Bug &amp; Luoyin</h4>
+        <p>Both are obtainable early. Luoyin can be secured via the Academy beginner event (Level 30 incubation). Don't spread resources before you have these two.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>5 — Daily stamina exchange every day</h4>
+        <p>Convert stamina to Prism Ball shards daily (60 shards/day, 2:1 rate). This is the single most reliable long-term resource action you can do.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>6 — Join a guild</h4>
+        <p>Guild missions and events grant bonus EXP and rare materials. Get in one early — even a casual guild is better than solo play.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top mistakes -->
+  <div class="card">
+    <h3>⚠️ Biggest Beginner Mistakes</h3>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-body">
+          <strong>Spreading resources across too many spirits</strong>
+          <span>Pick 2–3 core spirits and go all-in. A single maxed spirit beats three half-built ones every time.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-body">
+          <strong>Spending Prism Balls on low-priority spirits</strong>
+          <span>Prism Balls are scarce. Save them for confirmed top-tier spirits — don't impulse-spend during the first week.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-body">
+          <strong>Ignoring the daily stamina exchange</strong>
+          <span>60 Prism Ball shards per day sounds small but totals 3,360 per season — nearly 4 free Prism Balls if you never miss a day.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">4</span>
+        <div class="tip-body">
+          <strong>Jumping into PvP too early</strong>
+          <span>Wait until your core two spirits are level 30+ and have their key skills unlocked. Entering ranked early burns your rating before you're ready.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">5</span>
+        <div class="tip-body">
+          <strong>Skipping the Academy beginner event</strong>
+          <span>The Academy's Level 30 incubation reward can give you a Radiant Spirit — a significant early advantage that's easy to miss.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 2 — TOP SPIRITS (TIER LIST)
+════════════════════════════════════════════════════════ -->
+<main id="spirits" class="page">
+  <div class="section-head">
+    <h2>✨ Top Spirits — Tier List</h2>
+    <p>Based on current meta performance across PvE boss content and ranked PvP. Updated May 2026.</p>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-text">
+      <strong>Tier lists shift with patches</strong>
+      <span>Always check spirit performance after a major update. A spirit's type matchup can flip its rating entirely based on the current ranked meta.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 PvE Tier List</h3>
+    <p>Rated for boss fights, dungeon progression, and general story content.</p>
+
+    <div class="tier-row">
+      <div class="tier-label tl-s">S</div>
+      <div class="tier-body">
+        <h4>Essential — Must build if possible</h4>
+        <p>Self-sufficient, strong against most content, high scaling ceiling.</p>
+        <div class="tier-spirits">
+          <span class="tier-spirit">🔥 Emberkind Bug</span>
+          <span class="tier-spirit">🖤 Luoyin</span>
+          <span class="tier-spirit">❄️ Snowshade Frostling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-label tl-a">A</div>
+      <div class="tier-body">
+        <h4>Highly Recommended — Solid all-rounders</h4>
+        <p>Strong in most situations, good F2P options with efficient resource use.</p>
+        <div class="tier-spirits">
+          <span class="tier-spirit">💧 Aqua Surge</span>
+          <span class="tier-spirit">⚡ Voltpeak</span>
+          <span class="tier-spirit">🌿 Thornmane</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-label tl-b">B</div>
+      <div class="tier-body">
+        <h4>Situational — Great in niche roles</h4>
+        <p>Excellent in specific content but require a team built around them.</p>
+        <div class="tier-spirits">
+          <span class="tier-spirit">👻 Veilwraith</span>
+          <span class="tier-spirit">🪨 Craghorn</span>
+          <span class="tier-spirit">🐛 Silkspun</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-label tl-c">C</div>
+      <div class="tier-body">
+        <h4>Early Game Only — Replace when possible</h4>
+        <p>Good for the first 1–2 weeks, but outscaled quickly by better options.</p>
+        <div class="tier-spirits">
+          <span class="tier-spirit">Common Starters</span>
+          <span class="tier-spirit">Basic Fire types</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spirit spotlight -->
+  <div class="card">
+    <h3>🔍 Spirit Spotlights</h3>
+    <div class="spirit-grid">
+
+      <div class="spirit-card">
+        <div class="s-name">Emberkind Bug</div>
+        <div class="s-tags">
+          <span class="tag t-fire">Fire</span>
+          <span class="tag t-bug">Bug</span>
+          <span class="tag t-tier-s">S-Tier PvE</span>
+        </div>
+        <div class="s-desc">The safest first investment for any new account. Burn detonation via <em>Complete Combustion</em> is consistent, easy to execute, and works on virtually every non-Fire boss.</div>
+        <div class="s-stats">
+          <div class="s-stat"><span class="s-stat-dot" style="background:#f87171"></span>Role: Burn DPS</div>
+          <div class="s-stat"><span class="s-stat-dot" style="background:#fbbf24"></span>Avoid: Fire bosses</div>
+        </div>
+      </div>
+
+      <div class="spirit-card">
+        <div class="s-name">Luoyin</div>
+        <div class="s-tags">
+          <span class="tag t-dark">Dark</span>
+          <span class="tag t-role-sustain">Lifesteal Tank</span>
+          <span class="tag t-tier-s">S-Tier PvE</span>
+        </div>
+        <div class="s-desc">Turns every hit into sustain. <em>Junshi</em> raises physical DEF significantly, making Luoyin genuinely hard to remove from the field even with a weak supporting cast.</div>
+        <div class="s-stats">
+          <div class="s-stat"><span class="s-stat-dot" style="background:#4ade80"></span>Role: Frontline Sustain</div>
+          <div class="s-stat"><span class="s-stat-dot" style="background:#a78bfa"></span>Best for: Long fights</div>
+        </div>
+      </div>
+
+      <div class="spirit-card">
+        <div class="s-name">Snowshade Frostling</div>
+        <div class="s-tags">
+          <span class="tag t-ice">Ice</span>
+          <span class="tag t-role-control">Control</span>
+          <span class="tag t-tier-s">S-Tier PvP</span>
+        </div>
+        <div class="s-desc">Exceptional control spirit. Freeze chains in PvP deny opponents entire turns. Its Shiny palette is also one of the most sought-after visual collectibles in the game.</div>
+        <div class="s-stats">
+          <div class="s-stat"><span class="s-stat-dot" style="background:#22d3ee"></span>Role: Crowd Control</div>
+          <div class="s-stat"><span class="s-stat-dot" style="background:#60a5fa"></span>Best for: Ranked PvP</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Team comp advice -->
+  <div class="card">
+    <h3>🛡️ Recommended Team Comps</h3>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num gold">1</span>
+        <div class="tip-body">
+          <strong>Beginner Core (F2P safe): Emberkind Bug + Luoyin + any A-tier</strong>
+          <span>Emberkind Bug closes fights, Luoyin keeps the team alive. Fill slot 3 with whatever you've built from story rewards.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num gold">2</span>
+        <div class="tip-body">
+          <strong>PvP Control: Snowshade Frostling + Freeze chain support + high-speed closer</strong>
+          <span>Chain freezes to deny turns, then close with burst damage while they're locked down. Requires Snowshade Frostling at decent investment.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num gold">3</span>
+        <div class="tip-body">
+          <strong>Sustain Brawl: Luoyin + high-ATK physical + shielder</strong>
+          <span>Out-sustain opponents in long ranked games. Works well against burst-heavy teams that can't maintain pressure over multiple turns.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 3 — TYPE CHART
+════════════════════════════════════════════════════════ -->
+<main id="types" class="page">
+  <div class="section-head">
+    <h2>⚔️ Type Advantage Chart</h2>
+    <p>Know your matchups. A single type advantage can flip a battle you'd otherwise lose.</p>
+  </div>
+
+  <div class="callout success">
+    <span class="callout-icon">✅</span>
+    <div class="callout-text">
+      <strong>Pro tip: Check this before every ranked match</strong>
+      <span>Knowing what your opponent's main spirit is weak to — and picking your team accordingly — is worth more than almost any stat difference.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗂️ Quick Type Reference</h3>
+    <div class="type-grid">
+      <div class="type-box" style="background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25)">
+        <div class="type-icon">🔥</div>
+        <div class="type-name" style="color:#f87171">Fire</div>
+        <div class="type-sup">Strong vs Grass · Ice · Bug</div>
+        <div class="type-weak">Weak to Water · Rock · Ground</div>
+      </div>
+      <div class="type-box" style="background:rgba(59,130,246,.07);border-color:rgba(59,130,246,.25)">
+        <div class="type-icon">💧</div>
+        <div class="type-name" style="color:#60a5fa">Water</div>
+        <div class="type-sup">Strong vs Fire · Rock · Ground</div>
+        <div class="type-weak">Weak to Grass · Electric</div>
+      </div>
+      <div class="type-box" style="background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.25)">
+        <div class="type-icon">🌿</div>
+        <div class="type-name" style="color:#4ade80">Grass</div>
+        <div class="type-sup">Strong vs Water · Rock · Ground</div>
+        <div class="type-weak">Weak to Fire · Flying · Ice · Bug</div>
+      </div>
+      <div class="type-box" style="background:rgba(6,182,212,.07);border-color:rgba(6,182,212,.25)">
+        <div class="type-icon">❄️</div>
+        <div class="type-name" style="color:#22d3ee">Ice</div>
+        <div class="type-sup">Strong vs Grass · Flying · Dragon</div>
+        <div class="type-weak">Weak to Fire · Steel · Rock</div>
+      </div>
+      <div class="type-box" style="background:rgba(234,179,8,.07);border-color:rgba(234,179,8,.25)">
+        <div class="type-icon">⚡</div>
+        <div class="type-name" style="color:#fbbf24">Electric</div>
+        <div class="type-sup">Strong vs Water · Flying</div>
+        <div class="type-weak">Weak to Ground</div>
+      </div>
+      <div class="type-box" style="background:rgba(139,92,246,.07);border-color:rgba(139,92,246,.25)">
+        <div class="type-icon">👻</div>
+        <div class="type-name" style="color:#a78bfa">Ghost</div>
+        <div class="type-sup">Strong vs Ghost · Psychic</div>
+        <div class="type-weak">Weak to Dark · Ghost</div>
+      </div>
+      <div class="type-box" style="background:rgba(107,114,128,.07);border-color:rgba(107,114,128,.25)">
+        <div class="type-icon">🖤</div>
+        <div class="type-name" style="color:#9ca3af">Dark</div>
+        <div class="type-sup">Strong vs Ghost · Psychic</div>
+        <div class="type-weak">Weak to Fighting · Bug · Fairy</div>
+      </div>
+      <div class="type-box" style="background:rgba(132,204,22,.07);border-color:rgba(132,204,22,.25)">
+        <div class="type-icon">🪲</div>
+        <div class="type-name" style="color:#a3e635">Bug</div>
+        <div class="type-sup">Strong vs Grass · Dark · Psychic</div>
+        <div class="type-weak">Weak to Fire · Flying · Rock</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Key PvP Matchup Notes</h3>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-body">
+          <strong>Emberkind Bug vs Water teams</strong>
+          <span>Swap out Emberkind Bug immediately if you see a Water-type frontliner. Don't burn the matchup — bring your Water or Electric counter instead.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-body">
+          <strong>Snowshade Frostling into Dragon teams</strong>
+          <span>Ice is one of the strongest offensive types in the meta right now thanks to its advantage over Dragons, which are common in high-ranked lobbies.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-body">
+          <strong>Ground counters the entire Electric meta</strong>
+          <span>If Electric spirits are dominating your rank bracket, a Ground-type in slot 2 gives you a reliable out without overbuilding.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 4 — SPIRIT VARIANTS
+════════════════════════════════════════════════════════ -->
+<main id="variants" class="page">
+  <div class="section-head">
+    <h2>🌟 Spirit Variants Explained</h2>
+    <p>Nightmare, Radiant, and Shiny — they look different, but they're not obtained the same way and they're not equally rare.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔎 Quick Comparison</h3>
+    <div class="variant-grid">
+
+      <div class="variant-card" style="border-color:rgba(107,114,128,.4)">
+        <div class="v-title">😈 Nightmare Spirit</div>
+        <div class="v-rarity" style="color:var(--green)">Rarity: Common (once unlocked)</div>
+        <ul>
+          <li>Caught with Gulu Balls, like normal</li>
+          <li>Must own the original form first</li>
+          <li>Cannot change skills</li>
+          <li>High encounter rate once triggered</li>
+        </ul>
+      </div>
+
+      <div class="variant-card" style="border-color:rgba(167,139,250,.4)">
+        <div class="v-title">✨ Radiant Spirit</div>
+        <div class="v-rarity" style="color:var(--accent2)">Rarity: Moderate</div>
+        <ul>
+          <li>Level 20 selector reward</li>
+          <li>Level 30 Academy incubation</li>
+          <li>Prism Ball conversion</li>
+          <li>Most accessible special variant</li>
+        </ul>
+      </div>
+
+      <div class="variant-card" style="border-color:rgba(245,184,75,.4)">
+        <div class="v-title">⭐ Shiny Spirit</div>
+        <div class="v-rarity" style="color:var(--gold)">Rarity: Extremely Rare (1.8%)</div>
+        <ul>
+          <li>Repeat-capture the same species</li>
+          <li>Triggers "Nightmare Shackles" event</li>
+          <li>Defeat corrupted spirit to roll</li>
+          <li>Only 1.8% final spawn chance</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>😈 Nightmare Spirits — Full Breakdown</h3>
+    <p>Nightmare Spirits share the same base stats as their regular counterparts but have a distinct visual appearance. The key restriction: you must already own the original form in your Codex before the Nightmare version will appear in the wild.</p>
+    <p>Check your Codex first before farming a Nightmare variant. If the original is missing, you'll be farming in a zone where the Nightmare simply won't spawn — a common time-wasting mistake.</p>
+    <div class="callout info">
+      <span class="callout-icon">📌</span>
+      <div class="callout-text">
+        <strong>Important: Nightmare Spirits cannot change skills</strong>
+        <span>Lock in your desired moveset on the standard form before pursuing the Nightmare version if skill flexibility matters to you.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>✨ Radiant Spirits — Best Acquisition Route</h3>
+    <p>Radiant Spirits are the most visually striking non-Shiny variant and they have the most acquisition paths. For beginners, the Academy beginner event's Level 30 incubation is the most reliable early route.</p>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-body">
+          <strong>Academy Level 30 incubation (priority for beginners)</strong>
+          <span>Unlocked through the beginner event. Complete this before it expires — it's one of the best early rewards in the game.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-body">
+          <strong>Prism Ball conversion</strong>
+          <span>Use Prism Balls to convert — but only once your core combat spirits are built. Don't spend Prism Balls on cosmetics when you still need battle-ready spirits.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-body">
+          <strong>Level 20 selector</strong>
+          <span>Awarded at Level 20. Pick a spirit you're already invested in — don't waste it on a spirit you haven't researched.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>⭐ Shiny Hunting — Step by Step</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <h4>Pick your target spirit</h4>
+        <p>Choose a spirit you genuinely want as a Shiny. The hunt is long — don't start on a spirit you're not excited about.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <h4>Capture the same species repeatedly</h4>
+        <p>Keep catching the same spirit again and again. Each capture increases the chance of triggering the Nightmare Shackles event.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot current"></div>
+        <h4>Nightmare Shackles triggers — corrupted spirits appear</h4>
+        <p>When the event fires, corrupted (polluted) versions of the spirit appear in the area with unusual affixes. Defeat them.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Roll for the Shiny spawn (1.8% chance)</h4>
+        <p>After defeating the corrupted spirit, there is a 1.8% combined chance a Shiny appears. This is low — be prepared to repeat the cycle many times.</p>
+      </div>
+    </div>
+    <div class="callout warning" style="margin-top:16px;margin-bottom:0">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-text">
+        <strong>Shiny hunting is an endgame activity</strong>
+        <span>Don't chase Shinies until your core combat roster is complete. The time investment is significant and the payoff is purely cosmetic.</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 5 — RESOURCES
+════════════════════════════════════════════════════════ -->
+<main id="resources" class="page">
+  <div class="section-head">
+    <h2>💎 Resource Guide</h2>
+    <p>Where to get Prism Balls, Magic Dust, and Soul Ring Seals — and how to prioritise them as an F2P or light spender.</p>
+  </div>
+
+  <div class="callout success">
+    <span class="callout-icon">💡</span>
+    <div class="callout-text">
+      <strong>F2P seasonal totals (at a glance)</strong>
+      <span>Free players earn ~<strong>10,160 Prism Ball shards</strong> (≈ 6.35 Prism Balls), ~<strong>1,560 Magic Dust</strong>, and <strong>64 Soul Ring Seals</strong> per season with consistent daily play.</span>
+    </div>
+  </div>
+
+  <!-- Prism Balls -->
+  <div class="card">
+    <h3>🔮 Prism Balls</h3>
+    <p>The most valuable spirit-acquisition resource. Earned mainly through daily stamina and the Hero Medal Codex.</p>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Amount / Cycle</th>
+          <th>Per Season</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Daily stamina exchange (2:1)</td>
+          <td>60 shards/day</td>
+          <td>3,360 shards</td>
+          <td><span class="tag t-tier-s">Must-do</span></td>
+        </tr>
+        <tr>
+          <td>Destined Flower Seeds + Hero Medal Codex</td>
+          <td>1,200 / 2 weeks</td>
+          <td>4,800 shards</td>
+          <td><span class="tag t-tier-s">Must-do</span></td>
+        </tr>
+        <tr>
+          <td>Starlight Showdown</td>
+          <td>200 / week</td>
+          <td>1,600 shards</td>
+          <td><span class="tag t-tier-a">High</span></td>
+        </tr>
+        <tr>
+          <td>Season Pass (free tier)</td>
+          <td>—</td>
+          <td>400 shards</td>
+          <td><span class="tag t-tier-b">Passive</span></td>
+        </tr>
+        <tr>
+          <td>Season Pass (paid tier)</td>
+          <td>—</td>
+          <td>1,600 shards</td>
+          <td><span class="tag t-tier-b">If spending</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Magic Dust -->
+  <div class="card">
+    <h3>✨ Magic Dust</h3>
+    <p>The primary PvE progression bottleneck. With consistent daily flower seed farming you can fully max 13 spirits per season.</p>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Amount / Cycle</th>
+          <th>Per Season</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rare beast / Destined Flower Seeds farming (2:3 exchange)</td>
+          <td>180 dust/day</td>
+          <td>up to 10,080 dust</td>
+          <td><span class="tag t-tier-s">#1 Source</span></td>
+        </tr>
+        <tr>
+          <td>Destined Flower Seed Challenge</td>
+          <td>300 / 2 weeks</td>
+          <td>1,200 dust</td>
+          <td><span class="tag t-tier-a">High</span></td>
+        </tr>
+        <tr>
+          <td>Season Pass (free tier)</td>
+          <td>—</td>
+          <td>360 dust</td>
+          <td><span class="tag t-tier-b">Passive</span></td>
+        </tr>
+        <tr>
+          <td>Season Pass (paid tier)</td>
+          <td>—</td>
+          <td>1,440 dust</td>
+          <td><span class="tag t-tier-b">If spending</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Soul Ring Seals -->
+  <div class="card">
+    <h3>💍 Soul Ring Seals</h3>
+    <p>Limited sources — weekly Starlight Showdown is the main faucet. Participate every week without exception.</p>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Amount / Cycle</th>
+          <th>Per Season</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Starlight Showdown</td>
+          <td>5 / week</td>
+          <td>40 seals</td>
+          <td><span class="tag t-tier-s">Must-do</span></td>
+        </tr>
+        <tr>
+          <td>Destined Flower Seed Challenge</td>
+          <td>6 / 2 weeks</td>
+          <td>24 seals</td>
+          <td><span class="tag t-tier-a">High</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout info" style="margin-top:16px;margin-bottom:0">
+      <span class="callout-icon">📌</span>
+      <div class="callout-text">
+        <strong>Neither the Monthly Card nor the larger card adds Soul Ring Seal income</strong>
+        <span>Spending more does not accelerate Soul Ring Seal income. Weekly Starlight Showdown participation is the only meaningful lever here.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- F2P Priority -->
+  <div class="card">
+    <h3>🆓 F2P Daily Checklist</h3>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num gold">✓</span>
+        <div class="tip-body">
+          <strong>Convert daily stamina to Prism Ball shards</strong>
+          <span>60 shards per day. Never skip. This alone generates nearly 4 Prism Balls over a full season.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num gold">✓</span>
+        <div class="tip-body">
+          <strong>Farm flower seeds every day for Magic Dust</strong>
+          <span>Up to 180 dust per day. The largest single PvE progression resource in the game. Skipping days compounds quickly.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num gold">✓</span>
+        <div class="tip-body">
+          <strong>Complete Starlight Showdown weekly</strong>
+          <span>The only way to build Soul Ring Seal income. Even partial completion beats not showing up.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num gold">✓</span>
+        <div class="tip-body">
+          <strong>Do the Destined Flower Seed Challenge every 2 weeks</strong>
+          <span>Gives both Prism Ball shards and Magic Dust. Easy to forget between cycles — set a reminder.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <p>Roco Kingdom: World Guide Hub &nbsp;·&nbsp; Data sourced from <a href="https://rocowiki.com" target="_blank" rel="noopener">rocowiki.com</a>, community guides &amp; in-game testing</p>
+  <p style="margin-top:8px">Last updated May 7, 2026 &nbsp;·&nbsp; This is a fan-made guide site, not affiliated with MoreFun Studios or Tencent.</p>
+</footer>
+
+<script>
+  function go(pageId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

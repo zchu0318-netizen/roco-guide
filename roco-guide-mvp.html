@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>洛克王国世界攻略站 - 新手入门 | 宠物推荐 | 天梯阵容</title>
+  <meta name="description" content="洛克王国世界最新攻略汇总：御三家选择、快速升级、宠物培养、天梯阵容推荐，0氪也能玩转">
+  <style>
+    :root {
+      --primary: #4a6cf7;
+      --primary-dark: #3857d9;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+      --ice: #06b6d4;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #4a6cf7 50%, #7c3aed 100%);
+      color: white;
+      padding: 60px 20px 40px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; letter-spacing: 1px; }
+    .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 24px; }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    /* Nav Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      max-width: 960px;
+      margin: 0 auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab {
+      flex-shrink: 0;
+      padding: 10px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-secondary);
+    }
+    .tab:hover, .tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    /* Sections */
+    .section {
+      display: none;
+      padding: 20px 20px 60px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .section.active { display: block; }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .section-desc {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .tag-fire { background: #fef2f2; color: var(--red); }
+    .tag-ice { background: #ecfeff; color: var(--ice); }
+    .tag-purple { background: #f5f3ff; color: var(--purple); }
+    .tag-green { background: #f0fdf4; color: var(--green); }
+    .tag-amber { background: #fffbeb; color: #d97706; }
+    /* Pet table */
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .pet-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pet-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .pet-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .pet-type { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px; }
+    .pet-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px; }
+    .pet-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pet-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .pet-stat .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-red { background: var(--red); }
+    .dot-green { background: var(--green); }
+    .dot-blue { background: var(--primary); }
+    .dot-amber { background: var(--accent); }
+    /* Tier list */
+    .tier-row {
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 12px;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .tier-badge {
+      min-width: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: white;
+      padding: 16px 0;
+    }
+    .tier-s { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .tier-a { background: linear-gradient(135deg, #ef4444, #ec4899); }
+    .tier-b { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+    .tier-c { background: linear-gradient(135deg, #64748b, #475569); }
+    .tier-content {
+      flex: 1;
+      padding: 16px;
+    }
+    .tier-content h4 { font-size: 0.95rem; margin-bottom: 6px; }
+    .tier-content p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; }
+    .tier-pets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .tier-pet {
+      padding: 4px 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    /* Tips */
+    .tip-list { list-style: none; }
+    .tip-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+    }
+    .tip-list li:last-child { border-bottom: none; }
+    .tip-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .tip-text { flex: 1; }
+    .tip-text strong { display: block; margin-bottom: 2px; }
+    .tip-text span { font-size: 0.9rem; color: var(--text-secondary); }
+    /* Roadmap */
+    .roadmap { position: relative; padding-left: 32px; }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .roadmap-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    .roadmap-dot {
+      position: absolute;
+      left: -27px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+    }
+    .roadmap-dot.done { background: var(--green); }
+    .roadmap-dot.current { background: var(--accent); box-shadow: 0 0 0 4px rgba(245,158,11,0.2); }
+    .roadmap-item h4 { font-size: 1rem; margin-bottom: 4px; }
+    .roadmap-item p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    /* Calculator */
+    .calc-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .calc-btn:hover { background: var(--primary-dark); }
+    .result-box {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 14px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .result-val {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    .attr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .attr-table th, .attr-table td {
+      padding: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .attr-table th { background: var(--bg); }
+    .attr-strong { color: var(--green); font-weight: 700; }
+    .attr-weak { color: var(--red); font-weight: 700; }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .calc-container { grid-template-columns: 1fr; }
+      .hero { padding: 40px 16px 32px; }
+      .hero h1 { font-size: 1.6rem; }
+      .pet-grid { grid-template-columns: 1fr; }
+      .section { padding: 16px 16px 40px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>洛克王国世界 攻略站</h1>
+  <p>新手入门、宠物推荐、天梯阵容，一站式攻略入口，0氪也能玩明白</p>
+  <span class="badge">📅 2026年5月更新</span>
+  <span class="badge">🎮 全平台攻略</span>
+  <span class="badge">💎 0氪友好</span>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('beginner')">🌱 新手入门</div>
+  <div class="tab" onclick="switchTab('pets')">🐾 宠物推荐</div>
+  <div class="tab" onclick="switchTab('pvp')">⚔️ 天梯阵容</div>
+  <div class="tab" onclick="switchTab('resource')">💰 资源攻略</div>
+  <div class="tab" onclick="switchTab('tools')">🧮 辅助工具</div>
+</div>
+
+<!-- Section: 新手入门 -->
+<div id="beginner" class="section active">
+  <h2 class="section-title">🌱 新手入门攻略</h2>
+  <p class="section-desc">从注册到30级，不走弯路，黄金48小时照着做就行。</p>
+
+  <div class="card">
+    <h3>🔥 御三家怎么选？</h3>
+    <p>开局第一道选择题，选错了不致命，但选对了能省很多事。</p>
+    <div class="pet-grid">
+      <div class="pet-card">
+        <div class="pet-name">🔥 火花（火神系）</div>
+        <div class="pet-type">火系 · 攻击型</div>
+        <div class="pet-desc">前期推图最爽的选择，火系克制多，伤害爆炸。缺点是后期天梯被水系针对。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-red"></span>攻击 S</div>
+          <div class="pet-stat"><span class="dot dot-blue"></span>防御 B</div>
+          <div class="pet-stat"><span class="dot dot-green"></span>推图 S</div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">💧 水蓝蓝（水系）</div>
+        <div class="pet-type">水系 · 均衡型</div>
+        <div class="pet-desc">万金油选择，能打能扛，天梯也有一席之地。新手最推荐，不知道选啥就选它。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-red"></span>攻击 A</div>
+          <div class="pet-stat"><span class="dot dot-blue"></span>防御 A</div>
+          <div class="pet-stat"><span class="dot dot-green"></span>推图 A</div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">🌿 喵喵（草系）</div>
+        <div class="pet-type">草系 · 辅助型</div>
+        <div class="pet-desc">回血能力强，有辅助能力，但推图节奏慢。适合有耐心、喜欢打持久战的玩家。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-red"></span>攻击 B</div>
+          <div class="pet-stat"><span class="dot dot-blue"></span>防御 A</div>
+          <div class="pet-stat"><span class="dot dot-green"></span>辅助 S</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚡ 黄金48小时升级路线</h3>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-dot done"></div>
+        <h4>第1步：跟着主线走</h4>
+        <p>进游戏先推主线，这是经验最大的来源。支线任务先别管，等主线卡等级了再回来做。</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot done"></div>
+        <h4>第2步：魔法手册全做完</h4>
+        <p>解锁魔法手册后，第一时间把所有课程做完，这是前期经验大头，别跳过。</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot current"></div>
+        <h4>第3步：抓宠物解锁图鉴</h4>
+        <p>路上看到能抓的宠物就抓，图鉴解锁也给经验，还能提前了解宠物属性方便以后组队。</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <h4>第4步：日常任务每天清</h4>
+        <p>30级后日常任务成为主要经验来源，每天花20分钟清完，保证不落后。</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <h4>第5步：加入公会蹭经验</h4>
+        <p>早点加公会，公会任务和公会活动给额外经验，还能抱大佬大腿。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ 新手避坑指南</h3>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-text">
+          <strong>别在前期乱花钻石</strong>
+          <span>钻石留着抽核心宠物，不要拿去买普通道具，前期能攒的都攒。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-text">
+          <strong>别平均培养宠物</strong>
+          <span>把资源集中在1-2只主力宠物上，其他等核心养好了再说。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-text">
+          <strong>别忽视体力分配</strong>
+          <span>体力优先用来推主线，其次抓关键宠物，别拿去刷低级副本。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">4</span>
+        <div class="tip-text">
+          <strong>别急着打天梯</strong>
+          <span>至少等主力宠物到30级、技能配好了再上天梯，否则掉星心态会崩。</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Section: 宠物推荐 -->
+<div id="pets" class="section">
+  <h2 class="section-title">🐾 宠物推荐</h2>
+  <p class="section-desc">值得投入资源培养的宠物，按优先级排序。</p>
+
+  <div class="card">
+    <h3>📊 宠物培养优先级</h3>
+    <p>资源有限，优先养这些。以下排名不分先后，按自己阵容需求选。</p>
+    <div class="tier-row">
+      <div class="tier-badge tier-s">SS</div>
+      <div class="tier-content">
+        <h4>必养 · 核心中的核心</h4>
+        <p>不论PVP还是PVE都离不开的万金油宠物</p>
+        <div class="tier-pets">
+          <span class="tier-pet">🔥 火神（火花进化）</span>
+          <span class="tier-pet">❄️ 雪影娃娃</span>
+          <span class="tier-pet">👿 恶魔狼</span>
+        </div>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge tier-a">A</div>
+      <div class="tier-content">
+        <h4>强烈推荐 · 阵容基石</h4>
+        <p>天梯和推图都能打，性价比极高</p>
+        <div class="tier-pets">
+          <span class="tier-pet">❄️ 冰钻布鲁斯</span>
+          <span class="tier-pet">🐍 寒音蛇</span>
+          <span class="tier-pet">🗿 罗隐</span>
+        </div>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge tier-b">B</div>
+      <div class="tier-content">
+        <h4>推荐 · 功能型</h4>
+        <p>特定场景好用，有多余资源再养</p>
+        <div class="tier-pets">
+          <span class="tier-pet">💧 水灵</span>
+          <span class="tier-pet">🌿 格兰球</span>
+          <span class="tier-pet">⚡ 雷欧</span>
+        </div>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge tier-c">C</div>
+      <div class="tier-content">
+        <h4>过渡 · 前期用用</h4>
+        <p>前期推图够用，后期会被替代</p>
+        <div class="tier-pets">
+          <span class="tier-pet">喵喵（未进化）</span>
+          <span class="tier-pet">普通系宠物</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔥 核心宠物详解</h3>
+    <div class="pet-grid">
+      <div class="pet-card">
+        <div class="pet-name">火神</div>
+        <div class="pet-type"><span class="tag tag-fire">火系</span> <span class="tag tag-amber">输出核心</span></div>
+        <div class="pet-desc">火花进化而来，前期推图王者。高爆发AOE，配合火系加成伤害爆炸。天梯注意避开对面水系。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-red"></span>攻击 极高</div>
+          <div class="pet-stat"><span class="dot dot-amber"></span>获取 御三家</div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">雪影娃娃</div>
+        <div class="pet-type"><span class="tag tag-ice">冰系</span> <span class="tag tag-green">控场核心</span></div>
+        <div class="pet-desc">天梯控场流核心，能持续冰冻对方。配合冰钻布鲁斯打出无限控，让对方动不了。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-blue"></span>控制 S</div>
+          <div class="pet-stat"><span class="dot dot-amber"></span>获取 特定副本</div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">恶魔狼</div>
+        <div class="pet-type"><span class="tag tag-purple">恶魔系</span> <span class="tag tag-amber">后期核心</span></div>
+        <div class="pet-desc">后期成长空间极大，前期可能不起眼，但养到40级后伤害非常恐怖。值得长期投资。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-red"></span>成长 S</div>
+          <div class="pet-stat"><span class="dot dot-green"></span>适合 后期阵容</div>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">寒音蛇</div>
+        <div class="pet-type"><span class="tag tag-ice">冰系</span> <span class="tag tag-red">高爆发</span></div>
+        <div class="pet-desc">冰系高爆发代表，配合雪影娃娃的控场能打出成吨伤害。天梯热门选择。</div>
+        <div class="pet-stats">
+          <div class="pet-stat"><span class="dot dot-red"></span>攻击 S</div>
+          <div class="pet-stat"><span class="dot dot-blue"></span>速度 A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 宠物克制关系速查</h3>
+    <p>天梯对战必看，记住这个能少输很多。</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px;">
+      <div style="text-align: center; padding: 16px; background: #fef2f2; border-radius: 10px;">
+        <div style="font-size: 1.5rem;">🔥 火</div>
+        <div style="font-size: 0.85rem; margin-top: 4px;">克 <b>草、冰</b></div>
+        <div style="font-size: 0.85rem; color: var(--red);">被 <b>水</b> 克</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: #eff6ff; border-radius: 10px;">
+        <div style="font-size: 1.5rem;">💧 水</div>
+        <div style="font-size: 0.85rem; margin-top: 4px;">克 <b>火、岩</b></div>
+        <div style="font-size: 0.85rem; color: var(--red);">被 <b>草、电</b> 克</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: #f0fdf4; border-radius: 10px;">
+        <div style="font-size: 1.5rem;">🌿 草</div>
+        <div style="font-size: 0.85rem; margin-top: 4px;">克 <b>水、岩</b></div>
+        <div style="font-size: 0.85rem; color: var(--red);">被 <b>火、飞</b> 克</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: #ecfeff; border-radius: 10px;">
+        <div style="font-size: 1.5rem;">❄️ 冰</div>
+        <div style="font-size: 0.85rem; margin-top: 4px;">克 <b>草、飞、龙</b></div>
+        <div style="font-size: 0.85rem; color: var(--red);">被 <b>火、钢</b> 克</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: #f5f3ff; border-radius: 10px;">
+        <div style="font-size: 1.5rem;">⚡ 电</div>
+        <div style="font-size: 0.85rem; margin-top: 4px;">克 <b>水、飞</b></div>
+        <div style="font-size: 0.85rem; color: var(--red);">被 <b>地</b> 克</div>
+      </div>
+      <div style="text-align: center; padding: 16px; background: #faf5ff; border-radius: 10px;">
+        <div style="font-size: 1.5rem;">👿 恶魔</div>
+        <div style="font-size: 0.85rem; margin-top: 4px;">克 <b>幽灵、超能</b></div>
+        <div style="font-size: 0.85rem; color: var(--red);">被 <b>格斗、虫</b> 克</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section: 天梯阵容 -->
+<div id="pvp" class="section">
+  <h2 class="section-title">⚔️ 天梯阵容推荐</h2>
+  <p class="section-desc">当前版本最强阵容，按段位选择适合的方案。</p>
+
+  <div class="card">
+    <h3>🏆 控场流（最稳 · 推荐新手）</h3>
+    <p>靠冰冻控制对方，让对方动弹不得，稳扎稳打上分。</p>
+    <div class="pet-grid" style="margin-top: 16px;">
+      <div class="pet-card">
+        <div class="pet-name">① 雪影娃娃</div>
+        <div class="pet-type"><span class="tag tag-ice">冰系</span> <span class="tag tag-green">主控制</span></div>
+        <div class="pet-desc">首发宠，起手冰冻，控住就赢了一半。</div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">② 冰钻布鲁斯</div>
+        <div class="pet-type"><span class="tag tag-ice">冰系</span> <span class="tag tag-amber">副输出</span></div>
+        <div class="pet-desc">续控+输出，配合雪影娃娃形成无限控链。</div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">③ 火神 / 恶魔狼</div>
+        <div class="pet-type"><span class="tag tag-fire">火系</span> / <span class="tag tag-purple">恶魔系</span></div>
+        <div class="pet-desc">对面被控时换这只出来收割，打出成吨伤害。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💥 爆发流（高风险高回报）</h3>
+    <p>一波带走，赌的就是前三回合爆发。适合有操作基础的玩家。</p>
+    <div class="pet-grid" style="margin-top: 16px;">
+      <div class="pet-card">
+        <div class="pet-name">① 火神</div>
+        <div class="pet-type"><span class="tag tag-fire">火系</span> <span class="tag tag-red">爆发核心</span></div>
+        <div class="pet-desc">开局全力输出，能秒一个就赚。</div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">② 寒音蛇</div>
+        <div class="pet-type"><span class="tag tag-ice">冰系</span> <span class="tag tag-red">爆发输出</span></div>
+        <div class="pet-desc">冰系高爆发，配合火神打跨系克制。</div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-name">③ 罗隐</div>
+        <div class="pet-type"><span class="tag tag-green">岩系</span> <span class="tag tag-green">防守反击</span></div>
+        <div class="pet-desc">万一爆发没秒掉，靠罗隐的高防御拖住局面。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📈 天梯上分技巧</h3>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-text">
+          <strong>低段位用稳守流</strong>
+          <span>选高抗性宠物组合，即使输了也不掉太多星，保持段位平稳上升。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-text">
+          <strong>看对面阵容再决定首发</strong>
+          <span>匹配到对手后看一眼阵容，选择克制的宠物首发，赢面直接翻倍。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-text">
+          <strong>不要频繁换阵容</strong>
+          <span>选定一套阵容后持续练级，频繁换阵容导致每只都不够强。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">4</span>
+        <div class="tip-text">
+          <strong>避开高峰期打</strong>
+          <span>晚上8-10点是高手高峰期，早上或下午打匹配到的段位更接近你。</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📊 天梯段位一览</h3>
+    <div class="tier-row">
+      <div class="tier-badge tier-s">传说</div>
+      <div class="tier-content">
+        <h4>顶尖水平</h4>
+        <p>全服前1%，需要完整的SS级阵容和深入理解克制关系</p>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge tier-a">精英</div>
+      <div class="tier-content">
+        <h4>高手水平</h4>
+        <p>全服前10%，至少有一只SS宠物+合理的阵容搭配</p>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge tier-b">高级</div>
+      <div class="tier-content">
+        <h4>中等水平</h4>
+        <p>有A级核心宠物，知道基本的克制关系和出招顺序</p>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge tier-c">中级</div>
+      <div class="tier-content">
+        <h4>新手起步</h4>
+        <p>刚接触天梯，宠物等级和搭配还在摸索阶段</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section: 资源攻略 -->
+<div id="resource" class="section">
+  <h2 class="section-title">💰 资源攻略</h2>
+  <p class="section-desc">钻石怎么花、体力怎么分配、棱镜球怎么拿，一篇搞定。</p>
+
+  <div class="card">
+    <h3>💎 钻石使用优先级</h3>
+    <p>钻石是最稀缺资源，别乱花。按以下顺序投入：</p>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-text">
+          <strong>抽核心宠物（SS级）</strong>
+          <span>优先把钻石留给抽卡池里的SS级宠物，特别是火神、雪影娃娃、恶魔狼。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-text">
+          <strong>关键技能解锁</strong>
+          <span>核心宠物的高级技能要花钻石解锁，这是质变。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-text">
+          <strong>体力补充</strong>
+          <span>卡在等级时适当买体力推主线，每天最多买2次，不要过度消费。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">4</span>
+        <div class="tip-text">
+          <strong>其他全部不碰</strong>
+          <span>皮肤、装饰、普通道具全部不要用钻石买，洛克贝够了。</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>⚡ 体力分配方案</h3>
+    <p>每天的体力用在哪里，决定了你的进度。</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+      <div style="padding: 16px; background: #fef2f2; border-radius: 10px;">
+        <div style="font-weight: 700; color: var(--red); margin-bottom: 4px;">🔴 优先 60%</div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">推主线任务</div>
+      </div>
+      <div style="padding: 16px; background: #fffbeb; border-radius: 10px;">
+        <div style="font-weight: 700; color: #d97706; margin-bottom: 4px;">🟡 次要 25%</div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">抓关键宠物</div>
+      </div>
+      <div style="padding: 16px; background: #eff6ff; border-radius: 10px;">
+        <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">🔵 补充 10%</div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">刷核心宠物材料</div>
+      </div>
+      <div style="padding: 16px; background: #f0fdf4; border-radius: 10px;">
+        <div style="font-weight: 700; color: var(--green); margin-bottom: 4px;">🟢 剩余 5%</div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">日常副本</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔮 棱镜球获取途径</h3>
+    <p>棱镜球是重要的进化/合成材料，以下是主要获取方式：</p>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-text">
+          <strong>主线任务奖励</strong>
+          <span>推进主线到关键节点，完成指定任务直接领取。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-text">
+          <strong>支线任务</strong>
+          <span>地图里的支线任务触发后，完成小目标可获得棱镜球或合成组件。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-text">
+          <strong>活动副本</strong>
+          <span>定期开放的活动副本，通关后有概率掉落。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">4</span>
+        <div class="tip-text">
+          <strong>公会商店</strong>
+          <span>加入公会后可以用公会积分兑换。</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🆓 0氪玩家生存指南</h3>
+    <p>不花钱也能玩好，关键是做好规划和克制。</p>
+    <ul class="tip-list">
+      <li>
+        <span class="tip-num">1</span>
+        <div class="tip-text">
+          <strong>每日登录奖励别漏</strong>
+          <span>累计登录给的资源很可观，每天花5秒点一下。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">2</span>
+        <div class="tip-text">
+          <strong>活动全参加</strong>
+          <span>游戏内定期活动是给0氪玩家的核心福利，奖励丰厚。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">3</span>
+        <div class="tip-text">
+          <strong>别跟氪佬比进度</strong>
+          <span>0氪节奏慢是正常的，把自己的资源规划好，一样能上天梯高位。</span>
+        </div>
+      </li>
+      <li>
+        <span class="tip-num">4</span>
+        <div class="tip-text">
+          <strong>重点培养2-3只宠物就够了</strong>
+          <span>别想全养，集中资源把核心宠物拉满，其他的随缘。</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Section: 辅助工具 -->
+<div id="tools" class="section">
+  <h2 class="section-title">🧮 辅助工具</h2>
+  <p class="section-desc">天赋计算器、属性克制查询，让培养不再盲目。</p>
+
+  <div class="card">
+    <h3>🧬 宠物天赋计算器</h3>
+    <p>输入宠物数据，精确计算天赋值（0-31）。建议等级越高计算越准。</p>
+    <div class="calc-container">
+      <div class="calc-inputs">
+        <div class="input-group">
+          <label>宠物等级 (Level)</label>
+          <input type="number" id="pet-lv" value="100" min="1" max="100">
+        </div>
+        <div class="input-group">
+          <label>种族值 (Base Stat)</label>
+          <input type="number" id="pet-base" placeholder="例如：火神攻击 130">
+        </div>
+        <div class="input-group">
+          <label>当前能力值 (Current Stat)</label>
+          <input type="number" id="pet-total" placeholder="面板上的数值">
+        </div>
+        <div class="input-group">
+          <label>性格修正 (Nature)</label>
+          <select id="pet-nature">
+            <option value="1.1">增加 10% (+) </option>
+            <option value="1.0" selected>平衡 (无修正)</option>
+            <option value="0.9">减少 10% (-) </option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcTalent()">立即计算天赋</button>
+      </div>
+      <div class="result-box">
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">预计天赋值为</div>
+        <div class="result-val" id="talent-result">--</div>
+        <p id="talent-tip" style="font-size: 0.8rem; margin: 0;">输入数据开始计算</p>
+      </div>
+    </div>
+    <div style="margin-top: 16px; font-size: 0.85rem; color: var(--text-secondary); background: #f8fafc; padding: 12px; border-radius: 8px;">
+      💡 <strong>公式说明：</strong> 洛克王国天赋计算公式与口袋妖怪类似。由于向下取整的原因，低等级宠物计算出的天赋可能是一个范围。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚔️ 核心属性克制简表</h3>
+    <table class="attr-table">
+      <thead>
+        <tr>
+          <th>攻击方 \ 防御方</th>
+          <th>🔥火</th>
+          <th>💧水</th>
+          <th>🌿草</th>
+          <th>⚡电</th>
+          <th>❄️冰</th>
+          <th>🗿石</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>🔥火</th>
+          <td>-</td>
+          <td class="attr-weak">0.5x</td>
+          <td class="attr-strong">2x</td>
+          <td>-</td>
+          <td class="attr-strong">2x</td>
+          <td class="attr-weak">0.5x</td>
+        </tr>
+        <tr>
+          <th>💧水</th>
+          <td class="attr-strong">2x</td>
+          <td>-</td>
+          <td class="attr-weak">0.5x</td>
+          <td>-</td>
+          <td>-</td>
+          <td class="attr-strong">2x</td>
+        </tr>
+        <tr>
+          <th>🌿草</th>
+          <td class="attr-weak">0.5x</td>
+          <td class="attr-strong">2x</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td class="attr-strong">2x</td>
+        </tr>
+        <tr>
+          <th>⚡电</th>
+          <td>-</td>
+          <td class="attr-strong">2x</td>
+          <td class="attr-weak">0.5x</td>
+          <td>-</td>
+          <td>-</td>
+          <td class="attr-weak">0x</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 10px; font-size: 0.8rem; color: var(--text-secondary);">* 仅列出部分核心属性，完整表格请查阅图鉴。</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>洛克王国世界攻略站 · MVP v0.1</p>
+  <p>数据来源于玩家社区整理 · 持续更新中 · 2026年5月</p>
+</footer>
+
+<script>
+function switchTab(tabId) {
+  // Remove active from all tabs and sections
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+
+  // Activate target
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+
+  // Scroll to top of content
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function calcTalent() {
+  const lv = parseInt(document.getElementById('pet-lv').value);
+  const base = parseInt(document.getElementById('pet-base').value);
+  const total = parseInt(document.getElementById('pet-total').value);
+  const nature = parseFloat(document.getElementById('pet-nature').value);
+
+  if (!lv || !base || !total) {
+    alert('请填写完整的数值');
+    return;
+  }
+
+  let possibleTalents = [];
+  // 遍历 0-31 天赋，寻找符合当前面板数值的天赋
+  for (let t = 0; t <= 31; t++) {
+    // 洛克王国非HP属性公式: floor((floor((种族*2 + 天赋 + 努力/4) * 等级 / 100) + 5) * 性格)
+    // 假设努力值为0（新手刚抓到的宠物通常为0）
+    let calc = Math.floor((Math.floor((base * 2 + t) * lv / 100) + 5) * nature);
+    if (calc === total) {
+      possibleTalents.push(t);
+    }
+  }
+
+  const resultEl = document.getElementById('talent-result');
+  const tipEl = document.getElementById('talent-tip');
+
+  if (possibleTalents.length === 0) {
+    resultEl.innerText = "??";
+    resultEl.style.color = "#ef4444";
+    tipEl.innerText = "数据不匹配，请核对种族值或性格修正。";
+  } else if (possibleTalents.length === 1) {
+    resultEl.innerText = possibleTalents[0];
+    resultEl.style.color = "#4a6cf7";
+    tipEl.innerText = "计算结果精确";
+  } else {
+    resultEl.innerText = possibleTalents[0] + " ~ " + possibleTalents[possibleTalents.length - 1];
+    resultEl.style.color = "#f59e0b";
+    tipEl.innerText = "当前等级较低，结果为一个范围。";
+  }
+}
+</script>
+
+</body>
+</html>
